@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AQUAFIX PRO</title><meta name="theme-color" content="#0B1728"><link rel="manifest" href="manifest.json">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"></head><body>
+<div id="loader"><i class="fa-solid fa-droplet fa-beat"></i></div><div id="toast"></div>
+<nav class="navbar navbar-expand-lg fixed-top"><div class="container">
+<a class="navbar-brand brand" href="#home"><i class="fa-solid fa-droplet"></i> AQUAFIX PRO</a>
+<button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nv"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+<li><a class="nav-link" href="#services" data-i18n="services"></a></li><li><a class="nav-link" href="#masters" data-i18n="masters"></a></li>
+<li><a class="nav-link" href="#about" data-i18n="about"></a></li><li><a class="nav-link" href="#prices" data-i18n="prices"></a></li>
+<li><a class="nav-link" href="#reviews" data-i18n="reviews"></a></li><li><a class="nav-link" href="#contact" data-i18n="contact"></a></li>
+<li><a class="nav-link" href="tel:+998900000000"><i class="fa fa-phone"></i> +998 90 000 00 00</a></li>
+<li><select id="lang" class="form-select form-select-sm"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select></li>
+<li><button id="theme" class="btn btn-sm btn-outline-info"><i class="fa fa-moon"></i></button></li>
+<li><button id="inst" class="btn btn-sm btn-outline-light d-none" data-i18n="install"></button></li>
+<li><a class="btn btn-aqua btn-sm" href="#order" data-i18n="order"></a></li></ul></div></div></nav>
+<header class="hero" id="home"><div class="container"><p class="text-info" data-i18n="slogan"></p>
+<h1 data-i18n="h1"></h1><p class="lead col-lg-7" data-i18n="sub"></p>
+<div class="d-flex flex-wrap gap-2 my-4"><a href="#order" class="btn btn-aqua btn-lg" data-i18n="order"></a><a href="#services" class="btn btn-outline-light btn-lg" data-i18n="viewsv"></a><a href="#contact" class="btn btn-outline-info btn-lg" data-i18n="contactus"></a></div>
+<div class="row g-3"><div class="col-6 col-md-3"><div class="glass"><i class="fa fa-clock"></i><br><span data-i18n="f1"></span></div></div>
+<div class="col-6 col-md-3"><div class="glass"><i class="fa fa-user-gear"></i><br><span data-i18n="f2"></span></div></div>
+<div class="col-6 col-md-3"><div class="glass"><i class="fa fa-tags"></i><br><span data-i18n="f3"></span></div></div>
+<div class="col-6 col-md-3"><div class="glass"><i class="fa fa-shield-halved"></i><br><span data-i18n="f4"></span></div></div></div></div></header>
+<section id="services"><div class="container"><h2 class="mb-3" data-i18n="services"></h2>
+<input id="q" class="form-control mb-4" data-ph="search"><div class="row g-4" id="svcList"></div></div></section>
+<section id="masters" class="alt"><div class="container"><h2 data-i18n="masters"></h2><div class="row g-2 mb-4">
+<div class="col-md-4"><select id="fCity" class="form-select"></select></div>
+<div class="col-md-4"><select id="fSort" class="form-select"><option value="r">★ Rating</option><option value="e">Experience</option></select></div>
+<div class="col-md-4"><button class="btn btn-aqua w-100" data-bs-toggle="modal" data-bs-target="#mReg" data-i18n="becomeMaster"></button></div></div>
+<div class="row g-4" id="mList"></div></div></section>
+<section id="order"><div class="container"><div class="row g-4"><div class="col-lg-7"><h2 data-i18n="order"></h2>
+<form id="oForm" class="row g-2" novalidate>
+<div class="col-md-6"><input class="form-control" name="name" data-ph="name" required></div>
+<div class="col-md-6"><input class="form-control" name="phone" data-ph="phone" required></div>
+<div class="col-md-6"><select class="form-select" name="service" id="oSvc"></select></div>
+<div class="col-md-6"><select class="form-select" name="city" id="oCity"></select></div>
+<div class="col-12"><input class="form-control" name="addr" data-ph="addr" required></div>
+<div class="col-12"><textarea class="form-control" name="problem" rows="3" data-ph="problem" required></textarea></div>
+<div class="col-md-6"><input type="date" class="form-control" name="date"></div><div class="col-md-6"><input type="time" class="form-control" name="time"></div>
+<div class="col-12"><input type="file" accept="image/*" class="form-control" id="oImg"></div>
+<div class="col-12"><button class="btn btn-aqua w-100" data-i18n="send"></button></div></form></div>
+<div class="col-lg-5"><h4 data-i18n="check"></h4><div class="input-group mb-2"><input id="cid" class="form-control" placeholder="AQ-XXXXXX"><button id="cbtn" class="btn btn-aqua" data-i18n="find"></button></div><div id="cres"></div></div></div></div></section>
+<section id="prices" class="alt"><div class="container"><h2 data-i18n="prices"></h2><div class="table-responsive"><table class="table"><tbody id="pList"></tbody></table></div></div></section>
+<section id="reviews"><div class="container"><h2 data-i18n="reviews"></h2><div class="row g-3" id="rList"></div></div></section>
+<section id="about" class="alt"><div class="container"><h2 data-i18n="about"></h2><p data-i18n="aboutT"></p><span class="badge bg-secondary" data-i18n="demo"></span><h3 class="mt-4" data-i18n="faq"></h3><div id="faq"></div></div></section>
+<section id="contact"><div class="container"><h2 data-i18n="contact"></h2><p><a href="tel:+998900000000"><i class="fa fa-phone"></i> +998 90 000 00 00</a> · <a href="https://t.me/aquafixpro"><i class="fa-brands fa-telegram"></i> Telegram</a> · <a href="https://wa.me/998900000000"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a> · info@aquafix.uz · Toshkent</p><a href="admin.html" class="small text-muted">Admin</a></div></section>
+<div class="modal fade" id="sM"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3" style="background:var(--card);color:var(--fg)" id="sBody"></div></div></div>
+<div class="modal fade" id="mReg"><div class="modal-dialog"><div class="modal-content p-3" style="background:var(--card);color:var(--fg)"><form id="mForm" class="row g-2" novalidate>
+<div class="col-6"><input class="form-control" name="fn" placeholder="Ism" required></div><div class="col-6"><input class="form-control" name="ln" placeholder="Familiya" required></div>
+<div class="col-12"><input class="form-control" name="phone" data-ph="phone" required></div><div class="col-6"><select class="form-select" name="city" id="mCity"></select></div>
+<div class="col-6"><input type="number" min="0" class="form-control" name="exp" placeholder="Tajriba (yil)" required></div>
+<div class="col-12"><textarea class="form-control" name="bio" placeholder="Bio" rows="2"></textarea></div><div class="col-12"><button class="btn btn-aqua w-100" data-i18n="register"></button></div></form></div></div></div>
+<div id="cookie" class="d-flex justify-content-between align-items-center"><span data-i18n="cookie"></span><button class="btn btn-aqua btn-sm" id="ck" data-i18n="accept"></button></div>
+<button id="top" class="btn btn-aqua rounded-circle"><i class="fa fa-arrow-up"></i></button>
+<div class="bottomnav"><a href="#home"><i class="fa fa-house d-block"></i></a><a href="#services"><i class="fa fa-wrench d-block"></i></a><a href="#order"><i class="fa fa-plus-circle d-block"></i></a><a href="tel:+998900000000"><i class="fa fa-phone d-block"></i></a></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/translations.js"></script><script src="js/app.js"></script></body></html>
